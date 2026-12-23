@@ -52,7 +52,7 @@ python3 lab.py shell
 pwd
 ls app
 python -m pip check
-python -c "from app.main import create_app; print([r.path for r in create_app().routes])"
+python -c "from app.main import create_app; print(sorted(create_app().openapi()['paths']))"
 python -c "import torch; print(torch.tensor([3],device='cpu')*2)"
 exit
 ```
